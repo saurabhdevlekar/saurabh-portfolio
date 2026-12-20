@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saurabh Devlekar — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505;
+    --surface:#141414;
+    --surface-2:#191919;
+    --border:#242424;
+    --text:#f0ede8;
+    --text-dim:#9a958d;
+    --text-faint:#68645e;
+    --accent:#e05a2b;
+    --accent-soft:rgba(224,90,43,.14);
+    --serif:'Instrument Serif', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; background:var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+  body{ background:var(--bg); color:var(--text); line-height:1.65; overflow-x:hidden; }
+  a{ color:inherit; text-decoration:none; }
+
+  .container{ max-width:1440px; width:92%; margin:0 auto; padding:0 24px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(5,5,5,.86); backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .nav-inner{
+    max-width:1440px; width:92%; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; font-weight:500; font-size:15px; }
+  .brand-badge{
+    width:28px; height:28px; border-radius:6px; background:#f0ede8; color:#0e0e0e;
+    display:grid; place-items:center; font-family:var(--mono); font-weight:600; font-size:13px;
+  }
+  .nav-links{ display:flex; align-items:center; gap:26px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:var(--text-dim); }
+  .nav-links a{ transition:color .2s; padding:4px 0; }
+  .nav-links a:hover{ color:var(--text); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:calc(100vh - 65px);
+    padding:28px 0 0;
+    display:grid; grid-template-columns:55% 45%; gap:24px; align-items:end;
+    border-bottom:1px solid var(--border);
+  }
+  .hero > div:first-child{ padding-bottom:64px; animation:fadeUp .7s ease-out both; }
+  .hero-photo-wrap{ animation:fadeUp .9s ease-out .15s both; display:flex; justify-content:flex-end; align-items:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--text-dim); margin-bottom:22px;
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; border-radius:2px; background:var(--accent); }
+  .hero h1{
+    font-family:var(--serif); font-weight:400; font-size:clamp(42px,5.5vw,68px);
+    line-height:1.05; letter-spacing:-.015em; margin-bottom:24px;
+  }
+  .hero h1 .dim{ color:var(--text-dim); }
+  .hero h1 em{ font-style:italic; color:var(--accent); }
+  .hero-lead{
+    color:var(--text-dim); font-size:16px; max-width:54ch; margin-bottom:30px; line-height:1.7;
+  }
+  .hero-actions{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    background:#f0ede8; color:#0e0e0e; font-size:14px; font-weight:500;
+    padding:12px 20px; border-radius:8px; transition:transform .15s, background .15s;
+  }
+  .btn-primary:hover{ background:#fff; transform:translateY(-1px); }
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--border); color:var(--text-dim); font-size:13px;
+    padding:11px 16px; border-radius:8px; transition:border-color .15s, color .15s;
+  }
+  .btn-ghost:hover{ border-color:#444; color:var(--text); }
+  .icon-link{
+    width:38px; height:38px; border-radius:8px; border:1px solid var(--border);
+    display:grid; place-items:center; color:var(--text-dim); transition:border-color .15s, color .15s;
+    font-family:var(--mono); font-size:12px;
+  }
+  .icon-link:hover{ border-color:#444; color:var(--text); }
+
+  .hero-photo-wrap{
+    position:relative; display:flex; justify-content:center; align-items:flex-end;
+  }
+  .hero-photo-wrap img{
+    width:100%; max-width:680px; height:min(88vh, 720px); object-fit:cover; object-position:50% 36%;
+    filter:grayscale(100%) contrast(1.1) brightness(0.95);
+    mask-image:linear-gradient(to bottom, #000 72%, transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom, #000 72%, transparent 100%);
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .reveal{ opacity:0; transform:translateY(20px); transition:opacity .65s ease, transform .65s ease; }
+  .reveal.visible{ opacity:1; transform:none; }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{ padding:84px 0; border-bottom:1px solid var(--border); }
+  .sec-head{ margin-bottom:48px; }
+  .sec-num{ font-family:var(--mono); font-size:12px; color:var(--accent); margin-right:10px; }
+  .sec-title{
+    font-family:var(--serif); font-weight:400; font-size:clamp(34px,4vw,48px);
+    display:inline-block; vertical-align:baseline;
+  }
+  .sec-sub{ color:var(--text-dim); max-width:58ch; margin-top:14px; font-size:15.5px; }
+
+  /* ---------- WORK ITEMS ---------- */
+  .work-item{
+    display:grid; grid-template-columns:1fr 1.05fr; gap:44px; align-items:center;
+    padding:48px 0; border-top:1px solid var(--border);
+  }
+  .work-item:first-of-type{ border-top:none; padding-top:12px; }
+  .work-item.reverse .work-diagram{ order:-1; }
+
+  .work-kicker{
+    font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:10px;
+  }
+  .work-title{
+    font-family:var(--serif); font-weight:400; font-size:clamp(28px,3vw,36px);
+    line-height:1.15; margin-bottom:14px;
+  }
+  .work-desc{ color:var(--text-dim); font-size:15px; margin-bottom:20px; }
+  .work-bullets{
+    list-style:none; padding:16px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    margin-bottom:16px; display:flex; flex-direction:column; gap:10px;
+  }
+  .work-bullets li{
+    position:relative; padding-left:18px; font-size:14px; color:var(--text-dim);
+  }
+  .work-bullets li::before{
+    content:""; position:absolute; left:0; top:9px; width:5px; height:5px;
+    background:var(--accent); border-radius:1px;
+  }
+  .work-stack{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+
+  /* ---------- ARCHITECTURE DIAGRAM CARD ---------- */
+  .work-diagram{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:24px; font-family:var(--mono);
+  }
+  .diag-box{
+    border:1px solid var(--border); background:var(--surface-2); border-radius:8px;
+    padding:10px 14px; font-size:12px; color:var(--text); text-align:center;
+  }
+  .diag-box.accent{ border-color:var(--accent); background:var(--accent-soft); color:#ffd8ca; }
+  .diag-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .diag-arrow{ text-align:center; color:var(--text-faint); font-size:12px; padding:6px 0; }
+  .diag-caption{
+    margin-top:18px; padding-top:12px; border-top:1px dashed var(--border);
+    font-size:11.5px; color:var(--text-faint);
+  }
+
+  /* ---------- ABOUT / TOOLKIT ---------- */
+  .about-body{ max-width:64ch; display:flex; flex-direction:column; gap:18px; color:var(--text-dim); font-size:16px; margin-bottom:52px; }
+  .about-cols{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .col-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--text-faint); margin-bottom:16px;
+  }
+  .kv-row{
+    display:grid; grid-template-columns:150px 1fr; gap:16px;
+    padding:14px 0; border-top:1px solid var(--border); font-size:14px;
+  }
+  .kv-row:last-child{ border-bottom:1px solid var(--border); }
+  .kv-key{ color:var(--text-faint); }
+  .kv-val{ color:var(--text); }
+  .edu-item{ padding:14px 0; border-top:1px solid var(--border); }
+  .edu-item:last-child{ border-bottom:1px solid var(--border); }
+  .edu-deg{ font-size:15px; font-weight:500; color:var(--text); }
+  .edu-org{ font-size:13.5px; color:var(--text-dim); margin-top:2px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-email-row{
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:24px 0 36px;
+  }
+  .contact-email{
+    font-family:var(--serif); font-size:clamp(28px,4vw,44px);
+    border-bottom:1px solid var(--border); padding-bottom:4px;
+  }
+  .copy-btn{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    background:var(--surface); border:1px solid var(--border); border-radius:6px;
+    padding:8px 14px; cursor:pointer; transition:border-color .15s, color .15s;
+  }
+  .copy-btn:hover{ border-color:#444; color:var(--text); }
+  .social-cards{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .social-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:20px 22px; display:flex; align-items:center; justify-content:space-between;
+    transition:border-color .15s;
+  }
+  .social-card:hover{ border-color:#444; }
+  .social-card .name{ font-size:15px; font-weight:500; }
+  .social-card .handle{ font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-top:4px; }
+  .social-card .arrow{ color:var(--text-dim); font-size:16px; }
+
+  footer{
+    padding:28px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+  }
+  footer a:hover{ color:var(--text); }
+
+  /* ---------- RESPONSIVE (Laptop, Tablet, Foldable, Mobile) ---------- */
+  @media (max-width:960px){
+    .work-item{ grid-template-columns:1fr; gap:28px; padding:36px 0; }
+    .work-item.reverse .work-diagram{ order:0; }
+    .about-cols{ grid-template-columns:1fr; gap:36px; }
+    .social-cards{ grid-template-columns:1fr; }
+  }
+  @media (max-width:640px){
+    .hero{ grid-template-columns:1fr; padding:36px 0 0; gap:24px; min-height:auto; }
+    .hero > div:first-child{ padding-bottom:24px; }
+    .hero-photo-wrap{ order:-1; }
+    .hero-photo-wrap img{ max-width:260px; height:auto; aspect-ratio:4/4.2; }
+    .container, .nav-inner{ padding-left:18px; padding-right:18px; }
+    .nav-links{ gap:14px; font-size:11px; }
+    section{ padding:56px 0; }
+    .kv-row{ grid-template-columns:1fr; gap:4px; }
+    .hero-actions{ flex-direction:column; align-items:stretch; }
+    .btn-primary, .btn-ghost{ justify-content:center; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-badge">S.</span>
+      <span>Saurabh Devlekar</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#work">WORK</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" style="border-top:none;">
+    <div>
+      <div class="eyebrow">Software Developer · Mumbai, India</div>
+      <h1>
+        Hi, I’m Saurabh.<br>
+        <span class="dim">I build backend systems that</span> <em>scale</em> <span class="dim">and stay fast.</span>
+      </h1>
+      <p class="hero-lead">
+        Most of my work is Java and Spring Boot for SaaS logistics platforms: courier integrations, NDR &amp; tracking syncs, wallet ledgers, and the background jobs that keep shipments moving. I like the parts of software people only notice when they break, and making sure they don’t.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:diaryofsaurabh@gmail.com" class="btn-primary">✉ Get in touch</a>
+        <a href="saurabh0207.pdf" target="_blank" rel="noopener" class="btn-ghost">↓ Download CV</a>
+        <a href="https://www.linkedin.com/in/saurabh-devlekar" target="_blank" rel="noopener" class="icon-link" title="LinkedIn">in</a>
+        <a href="https://gitlab.com" target="_blank" rel="noopener" class="icon-link" title="GitLab">gl</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <img src="profile-clean.png" alt="Saurabh Devlekar">
+    </div>
+  </section>
+
+  <!-- ================= 01 SELECTED WORK ================= -->
+  <section id="work">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Selected work</h2>
+      <p class="sec-sub">
+        Currently a Full Stack Developer at Overhaul Solutions (ParcelPicks) in Mumbai since June 2025. Previously Programmer at Syscon Infotech, plus personal full-stack projects.
+      </p>
+    </div>
+
+    <!-- Work 1 -->
+    <article class="work-item">
+      <div>
+        <div class="work-kicker">At work · ParcelPicks (June 2025 – Present)</div>
+        <h3 class="work-title">SaaS Logistics APIs &amp; Courier Platform</h3>
+        <p class="work-desc">
+          Designed and developed 15+ scalable RESTful APIs using Java, Spring Boot, Spring Data JPA, and Hibernate for ParcelPicks, collaborating with a cross-functional engineering team of 10+.
+        </p>
+        <ul class="work-bullets">
+          <li>Implemented Spring Security &amp; JWT authentication across courier distribution, auth, and analytics</li>
+          <li>Optimized MySQL joins, indexing, and stored procedures — improving query performance by 10–25%</li>
+          <li>Deployed on AWS EC2 (Ubuntu Linux) and resolved 50+ production issues via Postman &amp; cURL</li>
+        </ul>
+        <div class="work-stack">Java · Spring Boot · Spring Security · JWT · MySQL · Redis · AWS EC2 · ReactJS</div>
+      </div>
+      <div class="work-diagram">
+        <div class="diag-box">client / webhook / react ui</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-box accent">spring security · jwt auth · rest apis (15+)</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-row">
+          <div class="diag-box">courier sync</div>
+          <div class="diag-box">analytics</div>
+          <div class="diag-box">ndr &amp; billing</div>
+        </div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-box">mysql (indexed + stored procs) · aws ec2</div>
+        <div class="diag-caption">Fig. 1 · end-to-end request handling, 50+ prod issues resolved</div>
+      </div>
+    </article>
+
+    <!-- Work 2 -->
+    <article class="work-item reverse">
+      <div>
+        <div class="work-kicker">At work · Syscon Infotech (Sept 2022 – May 2023)</div>
+        <h3 class="work-title">Logistics Software Solution (LSS)</h3>
+        <p class="work-desc">
+          Built core features as part of a 10+ person engineering team for a web-based Logistics Software Solution covering shipping, transportation, warehousing, and billing modules.
+        </p>
+        <ul class="work-bullets">
+          <li>Applied 40+ SQL database changes: tables, stored procedures, triggers, and views</li>
+          <li>Debugged backend systems and tuned SQL queries, improving performance by over 50%</li>
+          <li>Refined invoice structure, billing logic, and HTML/CSS UI components from client feedback</li>
+        </ul>
+        <div class="work-stack">Java · SQL · Stored Procedures · Triggers · HTML · CSS</div>
+      </div>
+      <div class="work-diagram">
+        <div class="diag-row">
+          <div class="diag-box">shipping</div>
+          <div class="diag-box">warehouse</div>
+          <div class="diag-box">billing</div>
+        </div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-box accent">40+ sql schema, trigger &amp; stored proc updates</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-box">&gt;50% faster query execution · refined invoices</div>
+        <div class="diag-caption">Fig. 2 · database tuning &amp; core logistics modules</div>
+      </div>
+    </article>
+
+    <!-- Project -->
+    <article class="work-item">
+      <div>
+        <div class="work-kicker">Project · 2024</div>
+        <h3 class="work-title">Expense Tracker Application</h3>
+        <p class="work-desc">
+          A full-stack expense tracker enabling users to register, log in, and manage personal expenses with complete CRUD functionality and secure cross-origin access.
+        </p>
+        <ul class="work-bullets">
+          <li>Complete add, update, delete, and view workflows for expense records</li>
+          <li>User authentication and CORS configuration between ReactJS and Spring Boot</li>
+          <li>Persistent MySQL storage with clean REST APIs</li>
+        </ul>
+        <div class="work-stack">Java · Spring Boot · MySQL · ReactJS</div>
+      </div>
+      <div class="work-diagram">
+        <div class="diag-box">reactjs frontend</div>
+        <div class="diag-arrow">↓ cors + auth</div>
+        <div class="diag-box accent">spring boot rest api (crud)</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-box">mysql database</div>
+        <div class="diag-caption">Fig. 3 · full-stack expense management</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= 02 ABOUT ================= -->
+  <section id="about">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">About</h2>
+    </div>
+    <div class="about-body">
+      <p>
+        I’m a Java &amp; Full Stack Developer based in Mumbai. I completed my Bachelor of Engineering in Pune and a Post-Graduate Diploma in Advanced Computing (PG-DAC) from CDAC before moving into backend and full-stack product engineering.
+      </p>
+      <p>
+        I enjoy working on the parts of a system that keep everything reliable at scale: API response times (improved by 40% in production), SQL query tuning (35% faster execution), handling 50K+ requests/day, and mentoring junior developers.
+      </p>
+    </div>
+
+    <div class="about-cols">
+      <div>
+        <div class="col-label">Toolkit</div>
+        <div class="kv-row"><div class="kv-key">Main stack</div><div class="kv-val">Java (8/11/17/21), Spring Boot, Spring MVC, Hibernate/JPA, REST APIs</div></div>
+        <div class="kv-row"><div class="kv-key">Architecture</div><div class="kv-val">Microservices, Apache Kafka, RabbitMQ, Event-Driven Design</div></div>
+        <div class="kv-row"><div class="kv-key">Databases &amp; Cache</div><div class="kv-val">MySQL, PostgreSQL, Redis (Caching, Rate Limiting)</div></div>
+        <div class="kv-row"><div class="kv-key">DevOps &amp; Cloud</div><div class="kv-val">Docker, Kubernetes, AWS (S3, EC2), Git, Maven, Jenkins</div></div>
+        <div class="kv-row"><div class="kv-key">Testing &amp; Frontend</div><div class="kv-val">JUnit 5, Mockito, Postman, SonarQube, ReactJS, HTML, CSS</div></div>
+      </div>
+      <div>
+        <div class="col-label">Studied</div>
+        <div class="edu-item">
+          <div class="edu-deg">Post-Graduate Diploma in Advanced Computing (PG-DAC)</div>
+          <div class="edu-org">Centre for Development of Advanced Computing (CDAC), India · 2023 – 2024</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-deg">Bachelor of Engineering</div>
+          <div class="edu-org">Shri Chhatrapati Shivajiraje College of Engineering, Pune · 2020 – 2023 · CGPA 7.5</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 SAY HELLO ================= -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="sec-head" style="margin-bottom:20px;">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Say hello</h2>
+      <p class="sec-sub">Have a role, project, or backend system that needs to be fast and reliable? Email is the best way to reach me.</p>
+    </div>
+
+    <div class="contact-email-row">
+      <a href="mailto:diaryofsaurabh@gmail.com" class="contact-email">diaryofsaurabh@gmail.com</a>
+      <button type="button" class="copy-btn" id="copyEmailBtn">Copy email</button>
+    </div>
+
+    <div class="social-cards">
+      <a href="https://www.linkedin.com/in/saurabh-devlekar" target="_blank" rel="noopener" class="social-card">
+        <div>
+          <div class="name">LinkedIn</div>
+          <div class="handle">/in/saurabh-devlekar</div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+      <a href="https://gitlab.com" target="_blank" rel="noopener" class="social-card">
+        <div>
+          <div class="name">GitLab</div>
+          <div class="handle">Saurabh Devlekar</div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+      <a href="tel:+919867478588" class="social-card">
+        <div>
+          <div class="name">Phone</div>
+          <div class="handle">+91-9867478588</div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Saurabh Devlekar</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+</main>
+
+<script>
+  document.getElementById('copyEmailBtn').addEventListener('click', function () {
+    navigator.clipboard.writeText('diaryofsaurabh@gmail.com').then(() => {
+      this.textContent = 'Copied!';
+      setTimeout(() => { this.textContent = 'Copy email'; }, 2000);
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.work-item, .sec-head, .about-cols, .social-cards').forEach((el) => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
