@@ -87,7 +87,19 @@
   .code-note .kw{ color:var(--accent); }
   .code-note .cmt{ color:#68645e; font-style:italic; }
 
+  .work-notes{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .work-note-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:22px; display:flex; flex-direction:column; gap:10px;
+    transition:border-color .15s, transform .15s;
+  }
+  .work-note-card:hover{ border-color:#444; transform:translateY(-2px); }
+  .work-note-top{ display:flex; align-items:center; justify-content:space-between; font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:.08em; text-transform:uppercase; }
+  .work-note-title{ font-family:var(--serif); font-size:26px; color:var(--text); line-height:1.15; }
+  .work-note-desc{ font-size:14px; color:var(--text-dim); line-height:1.6; }
+
   @media (max-width:680px){
+    .work-notes{ grid-template-columns:1fr; }
     .step{ grid-template-columns:1fr; gap:24px; text-align:center; }
     .step.reverse .polaroid{ order:0; }
     .polaroid{ max-width:220px; }
@@ -154,6 +166,23 @@
     <div>&nbsp;&nbsp;&nbsp;&nbsp;iterate();</div>
     <div>&nbsp;&nbsp;}</div>
     <div>}</div>
+  </div>
+
+  <div class="work-notes">
+    <a href="https://parcelpicks.com/" target="_blank" rel="noopener" class="work-note-card">
+      <div class="work-note-top"><span>Overhaul Solutions · 2025 – Present</span><span>↗</span></div>
+      <div class="work-note-title">ParcelPicks</div>
+      <div class="work-note-desc">
+        Built 15+ Spring Boot REST APIs, courier tracking &amp; NDR syncs, JWT security, MySQL query optimizations, and ReactJS screens for a SaaS logistics platform.
+      </div>
+    </a>
+    <a href="https://sysconinfotech.com/aboutus.html" target="_blank" rel="noopener" class="work-note-card">
+      <div class="work-note-top"><span>Syscon Infotech · 2022 – 2023</span><span>↗</span></div>
+      <div class="work-note-title">Logistics Software Solution</div>
+      <div class="work-note-desc">
+        Contributed to shipping, warehousing, and billing modules — applied 40+ SQL schema/trigger/stored-procedure updates and improved query speed by over 50%.
+      </div>
+    </a>
   </div>
 
 </main>
