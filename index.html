@@ -44,9 +44,9 @@
     width:28px; height:28px; border-radius:6px; background:#f0ede8; color:#0e0e0e;
     display:grid; place-items:center; font-family:var(--mono); font-weight:600; font-size:13px;
   }
-  .nav-links{ display:flex; align-items:center; gap:26px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:var(--text-dim); }
+  .nav-links{ display:flex; align-items:center; gap:26px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:#e5e0d8; }
   .nav-links a{ transition:color .2s; padding:4px 0; }
-  .nav-links a:hover{ color:var(--text); }
+  .nav-links a:hover{ color:var(--accent); }
 
   /* ---------- HERO ---------- */
   .hero{
@@ -96,7 +96,7 @@
     position:relative; display:flex; justify-content:center; align-items:flex-end;
   }
   .hero-photo-wrap img{
-    width:100%; max-width:680px; height:min(88vh, 720px); object-fit:cover; object-position:50% 36%;
+    width:100%; max-width:740px; height:min(92vh, 760px); object-fit:cover; object-position:50% 36%;
     filter:grayscale(100%) contrast(1.1) brightness(0.95);
     mask-image:linear-gradient(to bottom, #000 72%, transparent 100%);
     -webkit-mask-image:linear-gradient(to bottom, #000 72%, transparent 100%);
@@ -248,6 +248,7 @@
     <nav class="nav-links">
       <a href="#work">WORK</a>
       <a href="#about">ABOUT</a>
+      <a href="notes.html">NOTES</a>
       <a href="#contact">CONTACT</a>
     </nav>
   </div>
