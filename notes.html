@@ -87,6 +87,11 @@
   .code-note .kw{ color:var(--accent); }
   .code-note .cmt{ color:#68645e; font-style:italic; }
 
+  .work-notes-heading{
+    font-family:var(--serif); font-weight:400; font-size:clamp(28px,3.6vw,38px);
+    color:var(--text); line-height:1.15; margin-bottom:16px; text-align:left;
+  }
+  .work-notes-heading em{ font-style:italic; color:var(--accent); }
   .work-notes{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
   .work-note-card{
     background:var(--surface); border:1px solid var(--border); border-radius:12px;
@@ -174,7 +179,9 @@
     <div>}</div>
   </div>
 
-  <div class="work-notes">
+  <div>
+    <h2 class="work-notes-heading">Hey, look at my <em>live projects</em> I contributed</h2>
+    <div class="work-notes">
     <a href="https://parcelpicks.com/" target="_blank" rel="noopener" class="work-note-card">
       <div class="work-note-top"><span>Overhaul Solutions · 2025 – Present</span><span>↗</span></div>
       <div class="work-note-title-row">
@@ -195,6 +202,7 @@
         Built shipping, warehouse, and billing tools to help logistics teams move orders faster and more reliably.
       </div>
     </a>
+  </div>
   </div>
 
 </main>
